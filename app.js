@@ -1,3 +1,4 @@
+/* PhotoZineForge v2.3.0 */
 const impositionLayout = [
     { pageNum: 7, isRotated: true }, { pageNum: 6, isRotated: true },
     { pageNum: 5, isRotated: true }, { pageNum: 4, isRotated: true },

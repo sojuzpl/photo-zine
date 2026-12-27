@@ -21,7 +21,7 @@ Aplikacja działa w 100% po stronie klienta (Vanilla JavaScript). Zdjęcia są p
 ## 2. Funkcjonalności Zrealizowane i Historia Zmian
 
 ### v2.3.0
-* **Synchronizacja wersji i dokumentacji:** Ujednolicenie numeru wersji do `v2.3.0` w `index.html` i `GEMINI.md` oraz aktualizacja `README.md` i `GEMINI.md` względem rzeczywistego stanu kodu (w tym stanu długu technologicznego).
+* **Synchronizacja wersji i dokumentacji:** Ujednolicenie numeru wersji do `v2.3.0` w `index.html`, `app.js`, `style.css`, `README.md`, `Readme_EN.md` i `GEMINI.md` oraz aktualizacja dokumentacji względem rzeczywistego stanu kodu (w tym stanu długu technologicznego).
 
 ### v2.2.3
 * **Poprawka tła tekstu okładki w PDF:** Uzupełnienie palety kolorów tła (`black`, `white`, `red`, `blue`, `green`, `orange`, `purple`, `violet`) w funkcji `generatePDF()` dla okładki zwykłej i obróconej.
