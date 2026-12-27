@@ -18,137 +18,148 @@ Aplikacja działa w 100% po stronie klienta (Vanilla JavaScript). Zdjęcia są p
 
 ---
 
-## 2. Funkcjonalności Zrealizowane (Wersja v2.0.0)
+## 2. Funkcjonalności Zrealizowane i Historia Zmian
 
-Wersja v2.0.0 rozbudowała aplikację o zaawansowane funkcje interaktywne, wieloformatowość oraz profesjonalne standardy kompozycji.
+### v2.3.0
+* **Synchronizacja wersji i dokumentacji:** Ujednolicenie numeru wersji do `v2.3.0` w `index.html` i `GEMINI.md` oraz aktualizacja `README.md` i `GEMINI.md` względem rzeczywistego stanu kodu (w tym stanu długu technologicznego).
 
-* **Interaktywny System Reorganizacji (Drag & Drop):**
-    * Możliwość przeciągania zdjęć między stronami bezpośrednio na makiecie arkusza.
-    * **Logika Smart Swap:** Zamianie podlegają wyłącznie warstwy wizualne (zdjęcie, kadrowanie, skala). Treści redakcyjne (Tytuł i Podtytuł okładki) pozostają na stałe zakotwiczone do Strony 1.
-* **Wieloformatowość DTP (ISO A4 vs US Letter):**
-    * Pełna obsługa formatów `A4` oraz `US Letter`.
-    * **Skalowanie Fizyczne:** Interfejs dynamicznie dopasowuje szerokość makiety (94.07% dla Letter względem A4), aby zachować realne proporcje papieru. Silnik PDF generuje dokumenty o wymiarach zgodnych ze standardem regionalnym.
-* **Unified Cover Block (Profesjonalna Strona Tytułowa):**
-    * Podział okładki na sekcję obrazu (góra) oraz stały blok tekstowy na ciemnoszarym tle (dół).
-    * Obsługa Tytułu (Bold) oraz Podtytułu z automatycznym centrowaniem i białą typografią.
-* **System Globalnego Passe-partout i Skalowania:**
-    * **Photo Size:** Suwak pozwalający na skalowanie zdjęć (40-100%) wewnątrz pola strony.
-    * **Wymuszony Margines Safe Area:** Implementacja 5mm białej ramki na każdej stronie, chroniącej przed marginesami technicznymi drukarek. Wszystkie zdjęcia są automatycznie przycinane (clipping) do tego obszaru zarówno w UI, jak i w pliku PDF.
-* **Podgląd Nawigacyjny (Upright Badges):**
-    * Każda strona posiada czytelny numer umieszczony w lewym górnym rogu (z perspektywy widza).
-    * Numery w górnym rzędzie są automatycznie "odwracane", aby pozostać czytelnymi dla użytkownika mimo rotacji samej strony.
-    * Okładka posiada wyróżniony badge o wysokim kontraście.
-* **Matryca Impozycji v2:** Skonfigurowana według standardu: 
-    * Góra (180°): Str. 7, 6, 5, 4. 
-    * Dół (0°): Str. 8, 1 (Cover), 2, 3.
-* **Modernizacja UI (v2.2.1):**
-    * Ujednolicenie stylistyki list rozwijanych (`select`): Wszystkie listy rozwijane otrzymały nowy, spójny styl (klasa `.custom-select`), dopasowany do reszty interfejsu (czarne obramowanie, brak zaokrągleń, niestandardowa strzałka).
-    * **Zmiana etykiety przycisku PDF:** Zmieniono treść przycisku eksportu na "EKSPORTUJ ARKUSZ JAKO PDF" w celu poprawy czytelności akcji.
-    * **Ujednolicenie wysokości przycisków:** Wysokość głównego przycisku wgrywania zdjęć (`.upload-btn-main`) została wyrównana do wysokości przycisków wyboru formatu (`.flat-btn`) poprzez ujednolicenie wartości `padding`.
-    * **Oczyszczenie interfejsu:** Usunięto opisowy tekst znajdujący się pod głównym tytułem makiety w obszarze roboczym.
-    * **Standaryzacja układu makiety:** Usunięto dynamiczne skalowanie szerokości siatki makiety, aby zachować identyczne marginesy i padding niezależnie od wybranego formatu papieru (A4/US Letter).
-    * **Rozszerzona paleta kolorów tła:** Dodano nowe opcje kolorystyczne dla tła tekstu na okładce (czerwony, niebieski, zielony, pomarańczowy, purpurowy, fioletowy) dla lepszej personalizacji zina.
-    * **Wyrównanie obszaru roboczego (Workspace):** Zmieniono wyrównanie pionowe głównego obszaru roboczego (tytuł + makieta) na wyrównanie do górnej krawędzi (`flex-start`) dla zapewnienia lepszego układu niezależnie od ilości treści.
-    * **Przebudowa nagłówka paska bocznego (Sidebar):** Zaktualizowano układ nagłówka paska bocznego, umieszczając informacje o wersji i licencji bezpośrednio pod rokiem i nazwiskiem autora, tworząc spójną sekcję informacyjną nad przyciskiem instrukcji.
-    * **Optymalizacja popupu instrukcji:** Zwiększono szerokość popupu z instrukcją składania do 80% szerokości okna przeglądarki oraz dodano możliwość przewijania (scroll) dla zawartości przekraczającej 80% wysokości okna.
-* **Modernizacja UI (v2.1.2):**
-    * **System Ikon SVG:** Zastąpienie tekstowych ikon (emoji) profesjonalnymi plikami SVG dla wszystkich kontrolek wyrównania (align, valign).
-    * **Inteligentny Kontrast:** Implementacja filtra `invert(1)` w CSS dla aktywnych przycisków, zapewniająca doskonałą czytelność ikon na ciemnym tle.
-    * **Optymalizacja Layoutu:** Ujednolicenie układu przycisków pozycjonowania (H/V) do spójnej siatki poziomej, poprawiające ergonomię panelu bocznego.
-* **Modernizacja UI (v2.1.1):**
-    * **Cover Overlay System:** Przejście z dzielonego układu okładki (obraz/tekst) na system nakładki (overlay). Tytuł i podtytuł są teraz umieszczone bezpośrednio na zdjęciu, które zajmuje pełną powierzchnię strony.
-    * **Proporcjonalne Passe-partout Tekstu:** Wprowadzenie dynamicznego marginesu wewnętrznego (padding) dla bloku tekstu na okładce, który skaluje się wraz z rozmiarem czcionki, zapewniając spójność wizualną z podpisami na pozostałych stronach.
-    * **Zoptymalizowana Impozycja Okładki:** Pełna synchronizacja krowania (crop) i skalowania zdjęć na okładce zarówno w UI, jak i w silniku PDF.
-* **Modernizacja UI (v2.1.0):**
-    * **Black & White Aesthetic:** Przejście na minimalistyczny, kontrastowy interfejs (czarno-biały) zgodny ze standardami wydawniczymi.
-    * **Zoptymalizowany Panel Boczny:** Zastąpienie długiej listy kart sekcjami funkcyjnymi (Format, Zdjęcia, Okładka, QR, Podpisy, Filtry).
-    * **System Masowego Uploadu:** Możliwość wczytania do 8 zdjęć naraz z automatycznym przypisaniem do kolejnych stron.
-    * **Interaktywna Makieta v2:** Bezpośrednie wgrywanie zdjęć poprzez kliknięcie w komórkę siatki oraz szybkie usuwanie (przycisk 'x').
-    * **Zaawansowane Pozycjonowanie Okładki:** Pełna kontrola nad wyrównaniem bloku tekstowego (H: Lewo/Środek/Prawo, V: Góra/Środek/Dół) oraz kolorystyką (Brak/Czarny/Biały dla tła).
-    * **Lokalne Kody QR:** Generowanie kodów QR bezpośrednio w przeglądarce (strona 8) z możliwością pozycjonowania.
-    * **Globalny Filtr Monochromatyczny:** Jeden przełącznik zmieniający wszystkie zdjęcia w projekcie na wersję czarno-białą (UI i PDF).
-    * **System Podpisów (Captions):** Dodawanie dyskretnych opisów pod zdjęciami na stronach 2-8 z kontrolą wyrównania.
+### v2.2.3
+* **Poprawka tła tekstu okładki w PDF:** Uzupełnienie palety kolorów tła (`black`, `white`, `red`, `blue`, `green`, `orange`, `purple`, `violet`) w funkcji `generatePDF()` dla okładki zwykłej i obróconej.
+
+### v2.2.2
+* **Poprawka podpisów (Captions) w PDF:** Ręczne obliczanie pozycji `capX` i lustrzanego wyrównania `left`/`right` dla stron obróconych o 180° (zamiast opcji `align` w `jsPDF`), aby napis trafiał dokładnie w prostokąt tła przy zewnętrznej krawędzi strony.
+
+### v2.2.1
+* **Ujednolicenie list rozwijanych (`select`):** Spójny styl `.custom-select` (czarne obramowanie, brak zaokrągleń, niestandardowa strzałka).
+* **Zmiana etykiety przycisku PDF:** Etykieta eksportu zmieniona na „EKSPORTUJ ARKUSZ JAKO PDF”.
+* **Ujednolicenie wysokości przycisków:** Wysokość `.upload-btn-main` zrównana z `.flat-btn`.
+* **Oczyszczenie interfejsu:** Usunięcie opisu pod głównym tytułem makiety w obszarze roboczym.
+* **Standaryzacja układu makiety:** Usunięcie dynamicznego skalowania szerokości siatki (wcześniej 94.07% dla US Letter względem A4) w celu zachowania jednakowych marginesów i paddingu; proporcje arkusza są utrzymywane przez `aspect-ratio` (`1.4142` dla A4, `1.2941` dla Letter).
+* **Rozszerzona paleta kolorów tła okładki:** Dodanie kolorów `red`, `blue`, `green`, `orange`, `purple`, `violet` do `none`, `black`, `white`.
+* **Wyrównanie obszaru roboczego (Workspace):** Zmiana wyrównania pionowego na `flex-start`.
+* **Przebudowa nagłówka paska bocznego (Sidebar):** Informacje o wersji i licencji przeniesione bezpośrednio pod rok i nazwisko autora, nad przyciskiem instrukcji.
+* **Optymalizacja popupu instrukcji:** Szerokość zwiększona do `80%` okna przeglądarki oraz dodane przewijanie (`overflow-y: auto`) dla wysokości powyżej `80vh`.
+
+### v2.1.2
+* **System Ikon SVG:** Zastąpienie tekstowych ikon plikami SVG (`icons/`) dla kontrolek wyrównania (`align`, `valign`).
+* **Inteligentny Kontrast:** Filtr `invert(1)` w CSS dla aktywnych przycisków.
+* **Optymalizacja Layoutu:** Ujednolicenie przycisków pozycjonowania (H/V) do spójnej siatki poziomej.
+
+### v2.1.1
+* **Cover Overlay System:** Przejście z wcześniejszego dzielonego układu okładki (obraz u góry / ciemnoszary blok tekstu u dołu) na system nakładki (overlay). Tytuł i podtytuł są wyświetlane bezpośrednio na zdjęciu zajmującym całą stronę.
+* **Proporcjonalne Passe-partout Tekstu:** Dynamiczny `padding` bloku tekstu na okładce skalowany wraz z rozmiarem czcionki.
+* **Zoptymalizowana Impozycja Okładki:** Synchronizacja kadrowania (crop) i skalowania zdjęć na okładce w UI i w silniku PDF.
+
+### v2.1.0
+* **Black & White Aesthetic:** Minimalistyczny, kontrastowy interfejs czarno-biały.
+* **Zoptymalizowany Panel Boczny:** Sekcje funkcyjne (Format, Zdjęcia, Tekst Okładki, Kod QR, Edycja Zdjęć, Podpisy).
+* **System Masowego Uploadu:** Wgranie do 8 zdjęć naraz z przypisaniem do kolejnych stron.
+* **Interaktywna Makieta v2:** Upload przez kliknięcie w komórkę siatki oraz szybkie usuwanie (`×`).
+* **Zaawansowane Pozycjonowanie Okładki:** Kontrola wyrównania H/V oraz kolorystyki tekstu i tła.
+* **Lokalne Kody QR:** Generowanie kodów QR w przeglądarce (strona 8) z pozycjonowaniem.
+* **Globalny Filtr Monochromatyczny:** Przełącznik wersji czarno-białej (UI i PDF).
+* **System Podpisów (Captions):** Opisy na stronach 2–8 z kontrolą wyrównania poziomego.
+
+### v2.0.0 (fundament wersji 2.x)
+* **Interaktywny System Reorganizacji (Drag & Drop):** Przeciąganie zdjęć między stronami na makiecie z logiką **Smart Swap** (treść okładki pozostaje przypisana do strony 1).
+* **Wieloformatowość DTP (ISO A4 vs US Letter):** Obsługa `A4` oraz `US Letter` w UI i silniku PDF.
+* **System Globalnego Passe-partout i Skalowania:** Suwak `Photo Size` (`40–100%`) i wymuszony margines bezpieczny `5 mm`.
+* **Podgląd Nawigacyjny (Upright Badges):** Czytelne numery stron w rogu komórki (odwracane w górnym rzędzie).
+* **Matryca Impozycji v2:** Góra (180°): str. 7, 6, 5, 4. Dół (0°): str. 8, 1 (Cover), 2, 3.
 
 ---
 
 ## 3. Plany Rozwojowe i Nadchodzące Funkcje
 
-### 3.1. Zaawansowane Systemy Passe-partout (Rozwinięcie 3.5)
+### 3.1. Zaawansowane Systemy Passe-partout
 * Implementacja wyboru koloru passe-partout (Białe / Czarne).
-* **Asymetryczne Przesunięcie Y:** Możliwość przesuwania zdjęcia w pionie wewnątrz pola strony (np. większy margines dolny dla eleganckiego looku albumowego).
+* **Asymetryczne Przesunięcie Y:** Możliwość przesuwania zdjęcia w pionie wewnątrz pola strony.
 
-### 3.2. Podpisy (Rozwinięte w v2.1.0)
-* Zrealizowane w systemie Captions.
+### 3.2. Podpisy *(Zrealizowane w v2.1.0)*
+* Wdrożone w systemie Captions.
 
-### 3.3. Interaktywna Wizualizacja Finalna (Zine Preview) 
-* Moduł pozwalający na podejrzenie zina w formie cyfrowej "książeczki" (strona po stronie w kolejności 1-8) przed eksportem do PDF.
-* moduł powinnien pojawić się w popup'ie z opcją przewijania stron
+### 3.3. Interaktywna Wizualizacja Finalna (Zine Preview)
+* Moduł pozwalający na podejrzenie zina w formie cyfrowej „książeczki” (strona po stronie 1–8) w popupie z opcją przewijania.
 
-### 3.4. Zmiana informacji o formacie w <div class="workspace-header">
-* Zrealizowane w v2.1.0.
+### 3.4. Zmiana informacji o formacie w `<div class="workspace-header">` *(Zrealizowane w v2.1.0)*
 
-### 3.10. English version of application (v2.2.0)
+### 3.10. Angielska wersja aplikacji *(Częściowo: dodano `Readme_EN.md`)*
+* Interfejs aplikacji (`index.html`, `app.js`) jest obecnie nadal wyłącznie w języku polskim; brak przełącznika języka.
 
-### 3.11. Dodanie ikonki aplikacji dla przeglądarek mobilnych i stacjonarnych (ikonka pojawia się w zakładce strony)
+### 3.11. Ikona aplikacji (Favicon / ikony mobilne)
+* Dodanie ikonki widocznej w zakładce przeglądarki oraz na urządzeniach mobilnych.
 
----
 ---
 
 ## 4. Baza Wiedzy i Rozwiązywanie Problemów
 
 ### 4.1. Poprawka Skalowania Czcionki w jsPDF
-* **Rozwiązanie:** Wdrożenie przelicznika `0.65` dla rozmiaru oraz kalkulatora interlinii opartego na milimetrach (`1 pt = 0.3527 mm`).
+* **Rozwiązanie:** Przelicznik `0.6` dla tytułu okładki (`0.6` jego wartości dla podtytułu) oraz kalkulator interlinii oparty na milimetrach (`1 pt = 0.3527 mm`).
 
 ### 4.2. Synchronizacja Layoutu (Race Condition)
-* **Rozwiązanie:** Zastosowanie `requestAnimationFrame` oraz nasłuchiwania `onload` dla obrazów, aby zapewnić, że obliczenia wymiarów kontenera (clipping) następują po pełnym wyrenderowaniu DOM.
+* **Rozwiązanie:** Zastosowanie `requestAnimationFrame` oraz nasłuchiwania `onload` dla obrazów, aby obliczenia wymiarów następowały po załadowaniu obrazu / wyrenderowaniu DOM.
 
-### 4.3. Problem "Białego Ekranu" (Shadow Overflow)
+### 4.3. Problem „Białego Ekranu” (Shadow Overflow)
 * **Rozwiązanie:** Zamiana masywnych cieni typu spread na bezpieczne `inset box-shadow: 5mm`, co zapobiega zakrywaniu elementów interfejsu poza siatką makiety.
 
 ### 4.4. Obsługa QR i Captions w PDF (v2.1.0)
-* **Rozwiązanie:** Zastosowanie `setTimeout` przy eksporcie PDF, aby zapewnić synchronizację z generatorem QRCode.js oraz implementacja renderowania podpisów wewnątrz Safe Area.
-
-### 4.6. Poprawka utraty fokusu pola QR Code URL oraz ulepszenie renderowania QR
-* **Fokus:** Modyfikacja funkcji `handleQR` w celu pominięcia funkcji `renderEditors()` podczas aktualizacji pola tekstowego adresu URL, co zapobiega przeładowywaniu DOM i utracie fokusu podczas wpisywania adresu.
-* **Jakość, rozmiar i wyrównanie (v2.2.0):**
-    * Przejście na bibliotekę **EasyQRCodeJS** (renderowanie wysokiej rozdzielczości 1024x1024px do **Canvas**), co zapewnia najwyższą jakość w pliku PDF oraz na ekranie podglądu.
-    * Wprowadzono kontrolę rozmiaru kodu QR z predefiniowanymi wartościami (20, 27, 35, 40 mm). Podgląd interaktywny w aplikacji został zaktualizowany, aby poprawnie odzwierciedlać wybrany rozmiar.
-    * Poprawiono logikę wyrównania: kod QR jest teraz centrowany względem swojego środka geometrycznego, a nie lewego górnego rogu.
+* **Rozwiązanie:** Generowanie QR do Canvas i renderowanie podpisów wewnątrz Safe Area (z korektą wyrównania dla stron odwróconych w v2.2.2).
 
 ### 4.5. Poprawka Kadrowania Okładki (v2.1.1)
-* **Rozwiązanie:** Zsynchronizowanie logiki obliczania `cropMode` (X/Y) dla okładki we wszystkich metodach uploadu (`handleSingleFile`, `handleBulkFile`). Poprzednia wersja używała nieaktualnych proporcji (0.65 wysokości), co blokowało poprawne przesuwanie obrazu po przejściu na system pełnostronicowego Overlay'u.
+* **Rozwiązanie:** Zsynchronizowanie obliczania `cropMode` (`X`/`Y`) dla okładki w `handleSingleFile` oraz `handleBulkFile` dla pełnostronicowego układu overlay (`targetRatio` spójny z pozostałymi stronami).
+
+### 4.6. Poprawka utraty fokusu pola QR Code URL oraz ulepszenie renderowania QR
+* **Fokus:** Pomijanie `renderEditors()` przy aktualizacji pola `url` w `handleQR`, co zapobiega przeładowywaniu DOM i utracie fokusu podczas wpisywania adresu.
+* **Jakość, rozmiar i wyrównanie:**
+    * Przejście na **EasyQRCodeJS** (canvas `1024×1024 px`).
+    * Wybór rozmiaru z listy (`20`, `27`, `35`, `40 mm`; domyślnie `20 mm` w `zineState`).
+    * Centrowanie kodu QR względem jego środka geometrycznego (zamiast lewego górnego rogu).
 
 ---
 
 ## 5. Aktualna Struktura Stanu Aplikacji (`zineState`)
+
+Stan odpowiada dokładnie definicji w `app.js` (linie 20–62):
 
 ```javascript
 const zineState = {
     config: {
         paperFormat: "A4",       // "A4" | "LETTER"
         globalMonochrome: false,
-        qrCode: { url: "", enabled: false, alignH: "center", alignV: "bottom" }
+        qrCode: {
+            url: "",
+            enabled: false,
+            alignH: "center",    // "left" | "center" | "right"
+            alignV: "bottom",    // "top" | "center" | "bottom"
+            size: 20             // 20 | 27 | 35 | 40 (mm)
+        }
     },
     // Strona 1: Okładka Przednia
-    1: { 
-        isCover: true, 
-        text: "MÓJ ZIN", 
-        subtitle: "Podtytuł",
-        imgObject: null, 
+    1: {
+        isCover: true,
+        text: "MÓJ ZIN",
+        subtitle: "Podtytuł albumu",
+        theme: "dark-gray",      // pozostałość (nieużywane w UI)
+        fontSize: 32,
+        fontFamily: "sans-serif",
+        imgObject: null,
+        imgSrc: null,
         cropPercent: 50,
+        cropMode: 'X',           // 'X' | 'Y'
         photoSize: 100,
         alignH: "center",
         alignV: "bottom",
         textColor: "white",
         textBgColor: "black"
     },
-    // Strony 2-8
+    // Strony 2–8
     2: {
         isCover: false,
         imgObject: null,
+        imgSrc: null,
         cropPercent: 50,
-        photoSize: 100,
         cropMode: 'X',
+        photoSize: 100,
         caption: "",
         captionAlignH: "center"
     }
@@ -157,28 +168,34 @@ const zineState = {
 
 ---
 
-## 7. Aktywne Błędy i Problemy Techniczne (Technical Debt)
+## 6. Dług Techniczny i Znane Problemy
 
-### 7.1. Niezgodność Wyrównania Tekstu w PDF (Captions & Cover)
-* **Status:** Poprawiono (Captions).
-* **Opis:** Tekst podpisów (Captions) na stronach odwróconych o 180° był błędnie umieszczany przy zgięciu (fold). Został przesunięty do krawędzi zewnętrznej (edge) dla spójności z pozostałymi stronami.
+### 6.1. Niezgodność Wyrównania Tekstu w PDF (Captions) *(Poprawione w v2.2.2)*
+* **Opis:** Tekst podpisów na stronach odwróconych o 180° był błędnie umieszczany przy zgięciu i przesuwany przez opcję `align`. Po poprawce pozycja `capX` jest obliczana ręcznie i napis ląduje przy zewnętrznej krawędzi strony.
 
-### 7.2. Ograniczenia techniczne: Brak wsparcia dla PDF/X
-* **Status:** Ograniczenie biblioteczne.
-* **Opis:** Biblioteka `jsPDF` nie obsługuje natywnie standardów zgodności z drukiem (PDF/X, PDF/A), co jest wymogiem wielu profesjonalnych drukarni.
-* **Obejście:** Wymagane jest post-processing wygenerowanego pliku PDF za pomocą zewnętrznych narzędzi (np. Ghostscript, Adobe Acrobat) w celu przekonwertowania go do standardu PDF/X-1a:2001.
+### 6.2. Brak natywnego wsparcia dla PDF/X
+* **Status:** Ograniczenie biblioteki `jsPDF`.
+* **Opis:** `jsPDF` nie generuje natywnie standardów PDF/X ani PDF/A wymaganych przez część drukarni.
+* **Obejście:** Post-processing wygenerowanego pliku PDF narzędziami zewnętrznymi (np. Ghostscript, Adobe Acrobat) do standardu PDF/X-1a:2001.
 
-### 7.4. Poprawka renderowania kolorowego tła tekstu w PDF
-* **Status:** Zrealizowane.
-* **Opis:** Naprawiono błąd, przez który nowe kolory tła tekstu na okładce (czerwony, niebieski, zielony, pomarańczowy, purpurowy, fioletowy) renderowały się jako białe w eksporcie PDF. Centralizacja definicji kolorów w `app.js` zapewniła spójność między podglądem a wygenerowanym plikiem PDF.
+### 6.3. Centralizacja definicji kolorów tła okładki *(Częściowo)*
+* **Opis:** W `app.js` zdefiniowano stałą `COVER_BG_COLORS`, ale **nie jest ona nigdzie używana**. Kolory tła są nadal powielone w 3 miejscach: w `updatePreview()` (łańcuch `if/else`, `opacity: 0.8`) oraz dwukrotnie jako lokalne obiekty `bgColors` w `generatePDF()` (`opacity: 0.75`).
 
+### 6.4. Pozostałe zidentyfikowane problemy w kodzie
+* **Zduplikowana funkcja `handleSingleFile`:** zdefiniowana dwukrotnie w `app.js` (druga definicja nadpisuje pierwszą).
+* **Martwy kod:** nieużywana stała `COVER_BG_COLORS`, funkcja `handleCoverTheme` i pole `zineState[1].theme`.
+* **Skala podglądu vs. PDF:** margines `5mm` (CSS), offset `6mm` (overlay/captions) i rozmiar QR `size * 3.78` px używają fizycznych jednostek ekranowych zamiast proporcji względem aktualnej szerokości siatki makiety.
+* **Polskie znaki diakrytyczne w PDF:** standardowe fonty `jsPDF` (`helvetica`, `times`, `courier`) nie pokrywają pełnego zestawu polskich znaków (wymagane ew. osadzenie fontu TTF).
+* **Wielolinijkowe teksty okładki w PDF:** w podglądzie działa `whiteSpace: "pre-line"`, a `generatePDF()` oblicza szerokość i wysokość bloku jak dla jednej linii.
+* **Brak escapowania HTML w `renderEditors()`:** wartości pól (`text`, `subtitle`, `url`, `caption`) są wstawiane bezpośrednio do `innerHTML`.
+* **Drobiazgi:** `setTimeout(..., 500)` przy `doc.save()` nie chroni przed opóźnionym renderem QR (canvas jest odczytywany wcześniej); fallback rozmiaru QR w `updatePreview()` i `generatePDF()` wynosi `15` zamiast domyślnego `20`; startowy nagłówek `Makieta impozycji (składka drukarska)` w `index.html` zmienia się po przełączeniu formatu na `Makieta impozycji (A4)` / `(LETTER)`.
 
 ---
 
-## 8. Metadane Projektu
+## 7. Metadane Projektu
 
 * **Nazwa:** PhotoZineForge
 * **Wersja:** v2.3.0 (Current Stable)
 * **Autor:** Zbigniew Pietras
-* **Technologie:** HTML5, CSS3, JS (ES6+), jsPDF, EasyQRCodeJS.
-
+* **Licencja:** MIT
+* **Technologie:** HTML5, CSS3, JS (ES6+), jsPDF 2.5.1, EasyQRCodeJS 4.5.0
