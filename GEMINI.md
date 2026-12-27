@@ -178,7 +178,7 @@ const zineState = {
 ## 8. Metadane Projektu
 
 * **Nazwa:** PhotoZineForge
-* **Wersja:** v2.2.3 (Current Stable)
+* **Wersja:** v2.3.0 (Current Stable)
 * **Autor:** Zbigniew Pietras
 * **Technologie:** HTML5, CSS3, JS (ES6+), jsPDF, EasyQRCodeJS.
 
