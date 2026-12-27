@@ -139,7 +139,6 @@ const zineState = {
         isCover: true,
         text: "MÓJ ZIN",
         subtitle: "Podtytuł albumu",
-        theme: "dark-gray",      // pozostałość (nieużywane w UI)
         fontSize: 32,
         fontFamily: "sans-serif",
         imgObject: null,
@@ -178,12 +177,10 @@ const zineState = {
 * **Opis:** `jsPDF` nie generuje natywnie standardów PDF/X ani PDF/A wymaganych przez część drukarni.
 * **Obejście:** Post-processing wygenerowanego pliku PDF narzędziami zewnętrznymi (np. Ghostscript, Adobe Acrobat) do standardu PDF/X-1a:2001.
 
-### 6.3. Centralizacja definicji kolorów tła okładki *(Częściowo)*
-* **Opis:** W `app.js` zdefiniowano stałą `COVER_BG_COLORS`, ale **nie jest ona nigdzie używana**. Kolory tła są nadal powielone w 3 miejscach: w `updatePreview()` (łańcuch `if/else`, `opacity: 0.8`) oraz dwukrotnie jako lokalne obiekty `bgColors` w `generatePDF()` (`opacity: 0.75`).
+### 6.3. Centralizacja definicji kolorów tła okładki *(Rozwiązane)*
+* **Opis:** Usunięto duplikację definicji kolorów tła okładki — `renderEditors()`, `updatePreview()` oraz oba bloki w `generatePDF()` korzystają obecnie bezpośrednio ze stałej `COVER_BG_COLORS` (ujednolicono też przezroczystość na `0.8`). Usunięto martwy kod (`handleCoverTheme`, `zineState[1].theme`).
 
 ### 6.4. Pozostałe zidentyfikowane problemy w kodzie
-* **Zduplikowana funkcja `handleSingleFile`:** zdefiniowana dwukrotnie w `app.js` (druga definicja nadpisuje pierwszą).
-* **Martwy kod:** nieużywana stała `COVER_BG_COLORS`, funkcja `handleCoverTheme` i pole `zineState[1].theme`.
 * **Skala podglądu vs. PDF:** margines `5mm` (CSS), offset `6mm` (overlay/captions) i rozmiar QR `size * 3.78` px używają fizycznych jednostek ekranowych zamiast proporcji względem aktualnej szerokości siatki makiety.
 * **Polskie znaki diakrytyczne w PDF:** standardowe fonty `jsPDF` (`helvetica`, `times`, `courier`) nie pokrywają pełnego zestawu polskich znaków (wymagane ew. osadzenie fontu TTF).
 * **Wielolinijkowe teksty okładki w PDF:** w podglądzie działa `whiteSpace: "pre-line"`, a `generatePDF()` oblicza szerokość i wysokość bloku jak dla jednej linii.

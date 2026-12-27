@@ -34,7 +34,6 @@ const zineState = {
         isCover: true, 
         text: "MÓJ ZIN", 
         subtitle: "Podtytuł albumu", 
-        theme: "dark-gray", 
         fontSize: 32, 
         fontFamily: "sans-serif",
         imgObject: null,
@@ -92,37 +91,6 @@ document.addEventListener("DOMContentLoaded", () => {
 function toggleInstructionPopup() {
     const popup = document.getElementById('instruction-popup');
     popup.style.display = popup.style.display === 'flex' ? 'none' : 'flex';
-}
-
-
-function handleSingleFile(pageNum, input) {
-    const file = input.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-            zineState[pageNum].imgObject = img;
-            zineState[pageNum].imgSrc = e.target.result;
-            zineState[pageNum].cropPercent = 50;
-            zineState[pageNum].photoSize = 100;
-
-            const imgRatio = img.width / img.height;
-            const isA4 = zineState.config.paperFormat === 'A4';
-            
-            // For Page 1 (Cover), the preview cell has the same physical ratio as others
-            // but the crop logic needs to be consistent.
-            let targetRatio = isA4 ? (74.25 / 105) : (2.75 / 4.25);
-
-            zineState[pageNum].cropMode = imgRatio > targetRatio ? 'X' : 'Y';
-            
-            renderEditors();
-            updatePreview();
-        };
-        img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
 }
 
 function renderEditors() {
@@ -202,7 +170,7 @@ function renderEditors() {
                     <div class="color-swatch white ${zineState[1].textColor === 'white' ? 'active' : ''}" onclick="handleCoverColor('text', 'white')"></div>
                 </div>
                 <div class="color-swatch-group">
-                    ${['none', 'black', 'white', 'red', 'blue', 'green', 'orange', 'purple', 'violet'].map(bg => `
+                    ${Object.keys(COVER_BG_COLORS).map(bg => `
                         <div class="color-swatch ${bg} ${zineState[1].textBgColor === bg ? 'active' : ''}" onclick="handleCoverColor('bg', '${bg}')"></div>
                     `).join('')}
                 </div>
@@ -414,7 +382,6 @@ function getCropLabel(value, mode) {
 
 function handleCoverText(val) { zineState[1].text = val; updatePreview(); }
 function handleCoverSubtitle(val) { zineState[1].subtitle = val; updatePreview(); }
-function handleCoverTheme(val) { zineState[1].theme = val; updatePreview(); }
 function handleCoverFont(val) { zineState[1].fontFamily = val; updatePreview(); }
 function handleCoverSize(val) {
     zineState[1].fontSize = parseInt(val);
@@ -575,15 +542,7 @@ function updatePreview() {
             textWrapper.style.justifyContent = pageData.alignV === 'top' ? 'flex-start' : pageData.alignV === 'center' ? 'center' : 'flex-end';
 
             const textBlock = document.createElement('div');
-            let bgCol = 'transparent';
-            if (pageData.textBgColor === 'black') bgCol = 'rgba(0,0,0,0.8)';
-            else if (pageData.textBgColor === 'white') bgCol = 'rgba(255,255,255,0.8)';
-            else if (pageData.textBgColor === 'red') bgCol = 'rgba(255,0,0,0.8)';
-            else if (pageData.textBgColor === 'blue') bgCol = 'rgba(0,0,255,0.8)';
-            else if (pageData.textBgColor === 'green') bgCol = 'rgba(0,128,0,0.8)';
-            else if (pageData.textBgColor === 'orange') bgCol = 'rgba(255,165,0,0.8)';
-            else if (pageData.textBgColor === 'purple') bgCol = 'rgba(128,0,128,0.8)';
-            else if (pageData.textBgColor === 'violet') bgCol = 'rgba(238,130,238,0.8)';
+            const bgCol = COVER_BG_COLORS[pageData.textBgColor]?.rgba || 'transparent';
             
             textBlock.style.backgroundColor = bgCol;
             textBlock.style.color = pageData.textColor;
@@ -869,21 +828,11 @@ function generatePDF() {
                     });
 
                     // Draw background (Rotated)
-                    if (pageData.textBgColor !== 'none') {
+                    const bgRgbRotated = COVER_BG_COLORS[pageData.textBgColor]?.rgb;
+                    if (bgRgbRotated) {
                         const rBlock = rotPos(blockX + blockWidth / 2, blockY + blockHeight / 2);
-                        const bgColors = {
-                            'black': [0, 0, 0],
-                            'white': [255, 255, 255],
-                            'red': [255, 0, 0],
-                            'blue': [0, 0, 255],
-                            'green': [0, 128, 0],
-                            'orange': [255, 165, 0],
-                            'purple': [128, 0, 128],
-                            'violet': [238, 130, 238]
-                        };
-                        const rgb = bgColors[pageData.textBgColor] || [255, 255, 255];
-                        doc.setFillColor(rgb[0], rgb[1], rgb[2]);
-                        doc.setGState(new doc.GState({opacity: 0.75}));
+                        doc.setFillColor(bgRgbRotated[0], bgRgbRotated[1], bgRgbRotated[2]);
+                        doc.setGState(new doc.GState({opacity: 0.8}));
                         doc.rect(rBlock.x - blockWidth / 2, rBlock.y - blockHeight / 2, blockWidth, blockHeight, 'F');
                         doc.setGState(new doc.GState({opacity: 1.0}));
                     }
@@ -906,20 +855,10 @@ function generatePDF() {
                     }
                 } else {
                     // Draw background (Normal)
-                    if (pageData.textBgColor !== 'none') {
-                        const bgColors = {
-                            'black': [0, 0, 0],
-                            'white': [255, 255, 255],
-                            'red': [255, 0, 0],
-                            'blue': [0, 0, 255],
-                            'green': [0, 128, 0],
-                            'orange': [255, 165, 0],
-                            'purple': [128, 0, 128],
-                            'violet': [238, 130, 238]
-                        };
-                        const rgb = bgColors[pageData.textBgColor] || [255, 255, 255];
-                        doc.setFillColor(rgb[0], rgb[1], rgb[2]);
-                        doc.setGState(new doc.GState({opacity: 0.75}));
+                    const bgRgb = COVER_BG_COLORS[pageData.textBgColor]?.rgb;
+                    if (bgRgb) {
+                        doc.setFillColor(bgRgb[0], bgRgb[1], bgRgb[2]);
+                        doc.setGState(new doc.GState({opacity: 0.8}));
                         doc.rect(blockX, blockY, blockWidth, blockHeight, 'F');
                         doc.setGState(new doc.GState({opacity: 1.0}));
                     }
