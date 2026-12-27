@@ -20,6 +20,10 @@ Aplikacja działa w 100% po stronie klienta (Vanilla JavaScript). Zdjęcia są p
 
 ## 2. Funkcjonalności Zrealizowane i Historia Zmian
 
+### v3.1.0
+* **Skalowanie podglądu zgodne z PDF (`--px-per-mm`):** Dodanie funkcji `syncPreviewScale()` (aktualizowanej przy renderze i na `window.resize`), dzięki której margines bezpieczny `5 mm`, nakładka okładki, podpisy (captions) oraz kod QR w podglądzie skalują się proporcjonalnie do rzeczywistych wymiarów arkusza PDF (`A4`/`US Letter`). Poprawka fallbacku rozmiaru QR (`15` → `20 mm`).
+* **Spójne skalowanie i detekcja kadru obrazów:** Skalowanie zdjęć (`photoSize`) w podglądzie liczone względem strefy bezpiecznej (`cell - 2 × 5 mm`) oraz aktualizacja `targetRatio` w `handleSingleFile()` / `handleBulkFile()` pod proporcje strefy bezpiecznej (`64.25/95` dla A4, `59.85/97.95` dla Letter), zgodnie z `generatePDF()`.
+
 ### v2.3.0
 * **Synchronizacja wersji i dokumentacji:** Ujednolicenie numeru wersji do `v2.3.0` w `index.html`, `app.js`, `style.css`, `README.md`, `Readme_EN.md` i `GEMINI.md` oraz aktualizacja dokumentacji względem rzeczywistego stanu kodu (w tym stanu długu technologicznego).
 
@@ -181,18 +185,17 @@ const zineState = {
 * **Opis:** Usunięto duplikację definicji kolorów tła okładki — `renderEditors()`, `updatePreview()` oraz oba bloki w `generatePDF()` korzystają obecnie bezpośrednio ze stałej `COVER_BG_COLORS` (ujednolicono też przezroczystość na `0.8`). Usunięto martwy kod (`handleCoverTheme`, `zineState[1].theme`).
 
 ### 6.4. Pozostałe zidentyfikowane problemy w kodzie
-* **Skala podglądu vs. PDF:** margines `5mm` (CSS), offset `6mm` (overlay/captions) i rozmiar QR `size * 3.78` px używają fizycznych jednostek ekranowych zamiast proporcji względem aktualnej szerokości siatki makiety.
 * **Polskie znaki diakrytyczne w PDF:** standardowe fonty `jsPDF` (`helvetica`, `times`, `courier`) nie pokrywają pełnego zestawu polskich znaków (wymagane ew. osadzenie fontu TTF).
 * **Wielolinijkowe teksty okładki w PDF:** w podglądzie działa `whiteSpace: "pre-line"`, a `generatePDF()` oblicza szerokość i wysokość bloku jak dla jednej linii.
 * **Brak escapowania HTML w `renderEditors()`:** wartości pól (`text`, `subtitle`, `url`, `caption`) są wstawiane bezpośrednio do `innerHTML`.
-* **Drobiazgi:** `setTimeout(..., 500)` przy `doc.save()` nie chroni przed opóźnionym renderem QR (canvas jest odczytywany wcześniej); fallback rozmiaru QR w `updatePreview()` i `generatePDF()` wynosi `15` zamiast domyślnego `20`; startowy nagłówek `Makieta impozycji (składka drukarska)` w `index.html` zmienia się po przełączeniu formatu na `Makieta impozycji (A4)` / `(LETTER)`.
+* **Drobiazgi:** `setTimeout(..., 500)` przy `doc.save()` nie chroni przed opóźnionym renderem QR (canvas jest odczytywany wcześniej); startowy nagłówek `Makieta impozycji (składka drukarska)` w `index.html` zmienia się po przełączeniu formatu na `Makieta impozycji (A4)` / `(LETTER)`.
 
 ---
 
 ## 7. Metadane Projektu
 
 * **Nazwa:** PhotoZineForge
-* **Wersja:** v2.3.0 (Current Stable)
+* **Wersja:** v3.1.0 (Current Stable)
 * **Autor:** Zbigniew Pietras
 * **Licencja:** MIT
 * **Technologie:** HTML5, CSS3, JS (ES6+), jsPDF 2.5.1, EasyQRCodeJS 4.5.0

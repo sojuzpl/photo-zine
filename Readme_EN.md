@@ -1,6 +1,6 @@
 # PhotoZineForge // A4 & US Letter ✂️📸
 
-**PhotoZineForge** (`v2.3.0`) is a lightweight, minimalist web tool for automatic layout and imposition (arranging signatures on a press sheet) of micro photo zines. The application lets you quickly prepare an 8-page photographic publication from a single sheet of **A4** or **US Letter** paper, printed on one side.
+**PhotoZineForge** (`v3.1.0`) is a lightweight, minimalist web tool for automatic layout and imposition (arranging signatures on a press sheet) of micro photo zines. The application lets you quickly prepare an 8-page photographic publication from a single sheet of **A4** or **US Letter** paper, printed on one side.
 
 The application runs 100% in the user's browser (client-side) – photos are never sent to any external server, guaranteeing full privacy and fast performance.
 

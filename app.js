@@ -1,4 +1,4 @@
-/* PhotoZineForge v2.3.0 */
+/* PhotoZineForge v3.1.0 */
 const impositionLayout = [
     { pageNum: 7, isRotated: true }, { pageNum: 6, isRotated: true },
     { pageNum: 5, isRotated: true }, { pageNum: 4, isRotated: true },
@@ -84,9 +84,29 @@ document.addEventListener("DOMContentLoaded", () => {
     // OBSŁUGA PRZYCISKU POBIERANIA PDF
     document.getElementById('download-btn').addEventListener('click', generatePDF);
 
+    // SKALOWANIE PODGLĄDU PRZY ZMIANIE ROZMIARU OKNA
+    window.addEventListener('resize', syncPreviewScale);
+
     // PIERWSZE WYGENEROWANIE PODGLĄDU SIATKI
     updatePreview();
 });
+
+function syncPreviewScale() {
+    const grid = document.getElementById('preview-grid');
+    if (!grid) return;
+
+    const isA4 = zineState.config.paperFormat === 'A4';
+    const cellWidthMM = isA4 ? 74.25 : 69.85;
+    if (grid.clientWidth <= 0) return;
+
+    const styles = getComputedStyle(grid);
+    const gapX = parseFloat(styles.columnGap) || 0;
+    const cellWidthPx = (grid.clientWidth - gapX * 3) / 4;
+    if (cellWidthPx <= 0) return;
+
+    const pxPerMm = cellWidthPx / cellWidthMM;
+    grid.style.setProperty('--px-per-mm', `${pxPerMm.toFixed(4)}px`);
+}
 
 function toggleInstructionPopup() {
     const popup = document.getElementById('instruction-popup');
@@ -332,8 +352,8 @@ function handleBulkFile(input) {
                 const imgRatio = img.width / img.height;
                 const isA4 = zineState.config.paperFormat === 'A4';
                 
-                // For Page 1 (Cover), the layout is now full-page overlay
-                let targetRatio = isA4 ? (74.25 / 105) : (2.75 / 4.25);
+                // Safe area ratio (cell minus 2 x 5mm margin), matching preview and PDF
+                let targetRatio = isA4 ? (64.25 / 95) : (59.85 / 97.95);
 
                 zineState[pageNum].cropMode = imgRatio > targetRatio ? 'X' : 'Y';
                 
@@ -407,8 +427,8 @@ function handleSingleFile(pageNum, input) {
             const imgRatio = img.width / img.height;
             const isA4 = zineState.config.paperFormat === 'A4';
             
-            // Standard ratio for all pages (full cell)
-            let targetRatio = isA4 ? (74.25 / 105) : (2.75 / 4.25);
+            // Safe area ratio (cell minus 2 x 5mm margin), matching preview and PDF
+            let targetRatio = isA4 ? (64.25 / 95) : (59.85 / 97.95);
 
             zineState[pageNum].cropMode = imgRatio > targetRatio ? 'X' : 'Y';
             
@@ -437,6 +457,7 @@ function handleSizeChange(pageNum, value) {
 function updatePreview() {
     const previewGrid = document.getElementById('preview-grid');
     if (!previewGrid) return; 
+    syncPreviewScale();
     previewGrid.innerHTML = '';
 
     impositionLayout.forEach(cell => {
@@ -513,8 +534,9 @@ function updatePreview() {
                 if (zineState.config.globalMonochrome) imgEl.classList.add('monochrome');
                 
                 const scale = (pageData.photoSize || 100) / 100;
-                imgEl.style.width = `${scale * 100}%`;
-                imgEl.style.height = `${scale * 100}%`;
+                // Scale inside safe area (cell minus 2 x 5mm margin), matching PDF
+                imgEl.style.width = `calc((100% - 10 * var(--px-per-mm, 1mm)) * ${scale})`;
+                imgEl.style.height = `calc((100% - 10 * var(--px-per-mm, 1mm)) * ${scale})`;
                 imgEl.style.objectFit = 'cover';
 
                 const finalPct = cell.isRotated ? (100 - pageData.cropPercent) : pageData.cropPercent;
@@ -524,13 +546,13 @@ function updatePreview() {
                 cellDiv.innerHTML += `<div class="placeholder">[ Okładka ]</div>`;
             }
             
-            // Text block as OVERLAY
+            // Text block as OVERLAY (6mm = 5mm safe area + 1mm inset, matching PDF)
             const textWrapper = document.createElement('div');
             textWrapper.style.position = 'absolute';
-            textWrapper.style.top = '6mm';
-            textWrapper.style.left = '6mm';
-            textWrapper.style.right = '6mm';
-            textWrapper.style.bottom = '6mm';
+            textWrapper.style.top = 'calc(6 * var(--px-per-mm, 1mm))';
+            textWrapper.style.left = 'calc(6 * var(--px-per-mm, 1mm))';
+            textWrapper.style.right = 'calc(6 * var(--px-per-mm, 1mm))';
+            textWrapper.style.bottom = 'calc(6 * var(--px-per-mm, 1mm))';
             textWrapper.style.display = 'flex';
             textWrapper.style.flexDirection = 'column';
             textWrapper.style.pointerEvents = 'none';
@@ -547,9 +569,12 @@ function updatePreview() {
             textBlock.style.backgroundColor = bgCol;
             textBlock.style.color = pageData.textColor;
             
-            // Proportional padding (matching caption feel)
-            const baseFontSize = (pageData.fontSize || 32) / 2;
-            textBlock.style.padding = `${baseFontSize * 0.25}px ${baseFontSize * 0.6}px`;
+            // Match PDF font metrics and padding in sheet mm
+            const titleSize = Math.round((pageData.fontSize || 32) * 0.6);
+            const subtitleSize = Math.round(titleSize * 0.6);
+            const titleSizeMM = titleSize * 0.3527;
+            const subtitleSizeMM = subtitleSize * 0.3527;
+            textBlock.style.padding = `calc(${titleSizeMM * 0.25} * var(--px-per-mm, 1mm)) calc(${titleSizeMM * 0.6} * var(--px-per-mm, 1mm))`;
             
             textBlock.style.display = 'flex';
             textBlock.style.flexDirection = 'column';
@@ -557,16 +582,16 @@ function updatePreview() {
             
             const titleNode = document.createElement('div');
             titleNode.style.fontWeight = 'bold';
-            titleNode.style.fontSize = `${baseFontSize}px`;
+            titleNode.style.fontSize = `calc(${titleSizeMM} * var(--px-per-mm, 1mm))`;
             titleNode.style.fontFamily = pageData.fontFamily || 'sans-serif';
             titleNode.style.lineHeight = '1.1';
             titleNode.style.whiteSpace = "pre-line"; 
             titleNode.innerText = pageData.text || "";
             
             const subtitleNode = document.createElement('div');
-            subtitleNode.style.fontSize = `${baseFontSize * 0.6}px`;
+            subtitleNode.style.fontSize = `calc(${subtitleSizeMM} * var(--px-per-mm, 1mm))`;
             subtitleNode.style.fontFamily = pageData.fontFamily || 'sans-serif';
-            subtitleNode.style.marginTop = '4px';
+            subtitleNode.style.marginTop = `calc(${subtitleSizeMM * 0.2} * var(--px-per-mm, 1mm))`;
             subtitleNode.style.opacity = '0.9';
             subtitleNode.innerText = pageData.subtitle || "";
             
@@ -583,8 +608,9 @@ function updatePreview() {
                 if (zineState.config.globalMonochrome) imgEl.classList.add('monochrome');
                 
                 const scale = (pageData.photoSize || 100) / 100;
-                imgEl.style.width = `${scale * 100}%`;
-                imgEl.style.height = `${scale * 100}%`;
+                // Scale inside safe area (cell minus 2 x 5mm margin), matching PDF
+                imgEl.style.width = `calc((100% - 10 * var(--px-per-mm, 1mm)) * ${scale})`;
+                imgEl.style.height = `calc((100% - 10 * var(--px-per-mm, 1mm)) * ${scale})`;
                 imgEl.style.objectFit = 'cover';
 
                 const finalPct = cell.isRotated ? (100 - pageData.cropPercent) : pageData.cropPercent;
@@ -596,14 +622,14 @@ function updatePreview() {
             }
         }
 
-        // Add QR Code (only on Page 8)
+        // Add QR Code (only on Page 8; 7mm = 5mm safe area + 2mm inset, matching PDF)
         if (pageNum === 8 && zineState.config.qrCode.enabled && zineState.config.qrCode.url) {
             const qrWrapper = document.createElement('div');
             qrWrapper.style.position = 'absolute';
-            qrWrapper.style.top = '5mm';
-            qrWrapper.style.left = '5mm';
-            qrWrapper.style.right = '5mm';
-            qrWrapper.style.bottom = '5mm';
+            qrWrapper.style.top = 'calc(7 * var(--px-per-mm, 1mm))';
+            qrWrapper.style.left = 'calc(7 * var(--px-per-mm, 1mm))';
+            qrWrapper.style.right = 'calc(7 * var(--px-per-mm, 1mm))';
+            qrWrapper.style.bottom = 'calc(7 * var(--px-per-mm, 1mm))';
             qrWrapper.style.pointerEvents = 'none';
             qrWrapper.style.display = 'flex';
             qrWrapper.style.zIndex = '20';
@@ -614,7 +640,7 @@ function updatePreview() {
             const qrContainer = document.createElement('div');
             qrContainer.id = 'qr-preview-img';
             qrContainer.style.background = '#fff';
-            qrContainer.style.padding = '2px';
+            qrContainer.style.padding = '0';
             qrWrapper.appendChild(qrContainer);
             cellDiv.appendChild(qrWrapper);
             
@@ -622,10 +648,9 @@ function updatePreview() {
             setTimeout(() => {
                 qrContainer.innerHTML = '';
                 
-                // Convert mm to px (assuming ~3.78 px per mm)
-                const sizePx = Math.round((zineState.config.qrCode.size || 15) * 3.78);
+                const qrSize = zineState.config.qrCode.size || 20;
                 
-                // Use EasyQRCodeJS to generate SVG
+                // Use EasyQRCodeJS to generate Canvas
                 new QRCode(qrContainer, {
                     text: zineState.config.qrCode.url,
                     width: 1024,
@@ -636,22 +661,23 @@ function updatePreview() {
                     drawer: 'canvas' // Use canvas for preview for consistency
                 });
                 
-                // Force display size
+                // Scale display size proportionally to the rendered sheet
                 const qrImg = qrContainer.querySelector('canvas');
                 if (qrImg) {
-                    qrImg.style.width = `${sizePx}px`;
-                    qrImg.style.height = `${sizePx}px`;
+                    qrImg.style.display = 'block';
+                    qrImg.style.width = `calc(${qrSize} * var(--px-per-mm, 1mm))`;
+                    qrImg.style.height = `calc(${qrSize} * var(--px-per-mm, 1mm))`;
                 }
             }, 0);
         }
 
-        // Add Caption
+        // Add Caption (7mm horizontal, 9mm bottom = 5mm safe area + 4mm offset, matching PDF)
         if (!pageData.isCover && pageData.caption) {
             const capWrapper = document.createElement('div');
             capWrapper.style.position = 'absolute';
-            capWrapper.style.bottom = '6mm';
-            capWrapper.style.left = '6mm';
-            capWrapper.style.right = '6mm';
+            capWrapper.style.bottom = 'calc(9 * var(--px-per-mm, 1mm))';
+            capWrapper.style.left = 'calc(7 * var(--px-per-mm, 1mm))';
+            capWrapper.style.right = 'calc(7 * var(--px-per-mm, 1mm))';
             capWrapper.style.zIndex = '25';
             capWrapper.style.pointerEvents = 'none';
             capWrapper.style.textAlign = pageData.captionAlignH;
@@ -660,8 +686,9 @@ function updatePreview() {
             capSpan.innerText = pageData.caption;
             capSpan.style.background = 'rgba(0,0,0,0.6)';
             capSpan.style.color = '#fff';
-            capSpan.style.padding = '2px 6px';
-            capSpan.style.fontSize = '9px';
+            capSpan.style.padding = 'calc(0.4 * var(--px-per-mm, 1mm)) calc(1 * var(--px-per-mm, 1mm))';
+            capSpan.style.fontSize = `calc(${9 * 0.3527} * var(--px-per-mm, 1mm))`;
+            capSpan.style.lineHeight = '1.2';
             capWrapper.appendChild(capSpan);
             cellDiv.appendChild(capWrapper);
         }
@@ -986,7 +1013,7 @@ function generatePDF() {
 
             // QR Code on Page 8
             if (cell.pageNum === 8 && zineState.config.qrCode.enabled && zineState.config.qrCode.url) {
-                const qrSize = zineState.config.qrCode.size || 15; // User-defined size in mm
+                const qrSize = zineState.config.qrCode.size || 20; // User-defined size in mm
                 const qrH = zineState.config.qrCode.alignH;
                 const qrV = zineState.config.qrCode.alignV;
                 

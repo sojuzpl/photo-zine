@@ -1,4 +1,4 @@
-/* PhotoZineForge v2.3.0 */
+/* PhotoZineForge v3.1.0 */
 :root {
     --bg-main: #f8f9fa;
     --bg-sidebar: #ffffff;
@@ -373,7 +373,7 @@ input[type="range"]::-moz-range-thumb {
     top: 0; left: 0; right: 0; bottom: 0;
     border: none; /* Usunięto kolorową linię przerywaną dla czystego wyglądu */
     pointer-events: none;
-    box-shadow: inset 0 0 0 5mm #fff; /* Solidna biała rama (passe-partout) wewnątrz komórki */
+    box-shadow: inset 0 0 0 calc(5 * var(--px-per-mm, 1mm)) #fff; /* Solidna biała rama (passe-partout) 5 mm skalowana z makietą */
     z-index: 5;
     opacity: 1;
     transition: opacity 0.3s ease;

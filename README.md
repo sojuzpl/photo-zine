@@ -1,6 +1,6 @@
 # PhotoZineForge // A4 & US Letter ✂️📸
 
-**PhotoZineForge** (`v2.3.0`) to lekkie, minimalistyczne narzędzie webowe służące do automatycznego składu i impozycji (rozłożenia składek na arkuszu) mikro-photo-zinów. Aplikacja pozwala szybko przygotować 8-stronicową publikację fotograficzną z jednego arkusza papieru formatu **A4** lub **US Letter**, zadrukowanego jednostronnie.
+**PhotoZineForge** (`v3.1.0`) to lekkie, minimalistyczne narzędzie webowe służące do automatycznego składu i impozycji (rozłożenia składek na arkuszu) mikro-photo-zinów. Aplikacja pozwala szybko przygotować 8-stronicową publikację fotograficzną z jednego arkusza papieru formatu **A4** lub **US Letter**, zadrukowanego jednostronnie.
 
 Aplikacja działa w 100% w przeglądarce użytkownika (client-side) – zdjęcia nie są wysyłane na żaden serwer zewnętrzny, co gwarantuje pełną prywatność i szybkie działanie.
 
